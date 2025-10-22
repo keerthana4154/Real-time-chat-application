@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h2>💬 Login</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <script>
+    const loginBtn = document.getElementById("loginBtn");
+    loginBtn.onclick = () => {
+      const username = document.getElementById("username").value.trim();
+      if(username) {
+        localStorage.setItem("username", username);
+        window.location.href = "chat.html";
+      } else {
+        alert("Please enter your name");
+      }
+    }
+  </script>
+</body>
+</html>
